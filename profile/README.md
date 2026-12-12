@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Students-of-Local/.github/main/brand/logo-500.png" width="120" alt="Students of Local: two book leaves leaning into a roof over an ember"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Students-of-Local/.github/main/brand/logo-500.png" width="120" alt="Students of Local: blue circle with a cloud cutout and three leaves"></p>
 
 # Students of Local
 
