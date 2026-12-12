@@ -12,11 +12,10 @@ const file = name => new URL(name, import.meta.url)
 const check = process.argv[2] === '--check'
 assert.ok(process.argv.length === (check ? 3 : 2), 'usage: node brand/build.mjs [--check]')
 const source = readFileSync(file('logo.svg'), 'utf8')
-const [, path] = source.match(/<path fill="#346BF1" fill-rule="evenodd" d="([^"]+)"\/>/) || []
-assert.ok(path && source.includes('viewBox="0 0 525 525"'), 'expected the blue Local Studio cloud')
-// Pin the geometry shared by the native app and the Local Studio site.
-assert.equal(createHash('sha256').update(path).digest('hex'),
-  '759c476c064f239be31465326ae0cf5ed41de974142330de26c0f087b9b96e37')
+// Pin the complete exported SVG. Checking only its path could admit extra painted elements.
+assert.equal(createHash('sha256').update(source).digest('hex'),
+  '800163297e009651018438f5c171a5bc1ec0d48c3ac24bbb528738b8be0b1dc3', 'unexpected cloud artwork')
+const [, path] = source.match(/<path fill="#346BF1" fill-rule="evenodd" d="([^"]+)"\/>/)
 const mark = source.replace(' width="1000" height="1000"', '')
 const outputs = new Map([
   ['mark.svg', mark],

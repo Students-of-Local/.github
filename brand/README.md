@@ -2,7 +2,7 @@
 
 Use [the blue cloud](logo.svg) on white or black. The [one-color mark](mark-mono.svg) takes the surrounding text color when inlined. Use black on light surfaces and white on dark surfaces. Keep all three leaves and the transparent opening.
 
-The outline matches [Local Studio's favicon](https://github.com/Students-of-Local/local-studio-site/blob/12f7f3f27242cce0ca5119f04dfbc9db2e43ec5b/public/images/favicon.svg). Its fill is the Local Studio accent, `#346BF1`. The path digest in the builder catches accidental changes to that outline.
+The outline matches [Local Studio's favicon](https://github.com/Students-of-Local/local-studio-site/blob/12f7f3f27242cce0ca5119f04dfbc9db2e43ec5b/public/images/favicon.svg). Its fill is the Local Studio accent, `#346BF1`. The builder checks the complete SVG digest so an extra shape cannot change the artwork.
 
 ## Rebuild
 
