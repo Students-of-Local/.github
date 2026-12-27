@@ -56,14 +56,14 @@ git clone https://github.com/Students-of-Local/dunstan ~/.local-studio/plugins/d
 - [Magnus setup](https://github.com/Students-of-Local/magnus#connect-an-agent) covers the CLI and MCP server. With Rust and Cargo installed, build the `ms` and `lss` commands from source.
 
 ```sh
-git clone https://github.com/Students-of-Local/magnus
+git clone https://github.com/Students-of-Local/magnus &&
 (cd magnus && cargo build --locked --release -p lss-cli --bins)
 ```
 
 - [Local Studio Use setup](https://github.com/Students-of-Local/local-studio-use/tree/main/lsc) covers browser discovery and native desktop helpers. Build the CLI with Node.js 22 and check which tools are available.
 
 ```sh
-git clone https://github.com/Students-of-Local/local-studio-use
+git clone https://github.com/Students-of-Local/local-studio-use &&
 (cd local-studio-use/lsc && npm ci && npm run build && node dist/index.js doctor)
 ```
 
