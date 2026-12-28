@@ -30,7 +30,7 @@ Each Saint stays lean by hopping cleanly on overlaps instead of duplicating anot
 | Project | Role | What it does |
 | --- | --- | --- |
 | [Local Studio](https://github.com/Students-of-Local/local-studio) | Studio GUI | Native Mac and Linux app for running coding-agent threads on local and cloud models with a live GPU dashboard |
-| [Magnus](https://github.com/Students-of-Local/magnus) | Search and research | Search the web, papers, archives, media and local files. Existing Local Studio Search commands (`lss`) and MCP settings still work. |
+| [Magnus (LSS)](https://github.com/Students-of-Local/magnus) | Search and research | Search the web, papers, archives, media and local files. Local Studio Search commands (`lss` & `MS`) and MCP settings still work and. |
 | [Local Studio Use (LSU)](https://github.com/Students-of-Local/local-studio-use) | Browser and desktop control | Use private Chromium sessions without an extension. The same CLI and MCP server connect to native desktop helpers on macOS and Linux. |
 | [Tentmaker](https://github.com/Students-of-Local/tentmaker) | Self-Hosted CI | Free, open-source self-hosted CI running GitHub Actions, Forgejo, and GitLab jobs on your own Linux, macOS, and Windows machines in throwaway sandboxes |
 | [Isidore](https://github.com/Students-of-Local/isidore) | Verification Infra | Self-hosted, post-quantum-ready P2P AI model verification, adaptive compliance, and crypto-paid inference framework |
