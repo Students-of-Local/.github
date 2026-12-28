@@ -5,11 +5,13 @@ on:
   push:
     branches: [main]
     paths:
+      - "profile/**"
       - "scripts/privacy_scan.py"
       - "tests/test_privacy_scan.py"
       - ".github/workflows/public-privacy-gate.yml"
   pull_request:
     paths:
+      - "profile/**"
       - "scripts/privacy_scan.py"
       - "tests/test_privacy_scan.py"
       - ".github/workflows/public-privacy-gate.yml"
