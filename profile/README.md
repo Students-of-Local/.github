@@ -6,7 +6,7 @@ Open-source local AI studios, tested agent skill suites, and self-hosted tools t
 
 ## The 6-Saint Agent Skill Suites
 
-Six sharply scoped, open-source skill packs backed by deterministic checkers and paired zero-regression gates. **Model floor:** `DeepSeek-V4.1-Flash-1214` through frontier models (toaster-class `<=3B` local models live in [Project 90](https://github.com/Students-of-Local/project-90-public)).
+Six sharply scoped, open-source skill packs backed by deterministic checkers and paired zero-regression gates. **Model floor:** `DeepSeek-V4.1-Flash-1214` through frontier models (toaster-class `<=3B` local models live in [Project 90](https://github.com/Students-of-Local/project-90)).
 
 | Easy Name | Patron Saint | Repository | Core Domain & Deterministic Checkers |
 | --- | --- | --- | --- |
@@ -30,15 +30,15 @@ Each Saint stays lean by hopping cleanly on overlaps instead of duplicating anot
 | Project | Role | What it does |
 | --- | --- | --- |
 | [Local Studio](https://github.com/Students-of-Local/local-studio) | Studio GUI | Native Mac and Linux app for running coding-agent threads on local and cloud models with a live GPU dashboard |
-| [Local Studio Search (`LSS`)](https://github.com/Students-of-Local/local-studio-search) | Default Search | Single-binary Rust + TypeScript MCP agent search, crawl, archive, and media engine (`lss`) with zero API keys and anti-prompt-injection framing |
-| [Local Studio Use (`LSB` / `LSC`)](https://github.com/Students-of-Local/local-studio-use) | Default Browser & Computer Use | Browser use (`LSB`) and desktop computer use (`LSC`) for AI agents via Chrome extension, native helper, and MCP server |
+| [Magnus](https://github.com/Students-of-Local/magnus) | Search and research | Search the web, papers, archives, media and local files. Existing Local Studio Search commands (`lss`) and MCP settings still work. |
+| [Local Studio Use (LSU)](https://github.com/Students-of-Local/local-studio-use) | Browser and desktop control | Use private Chromium sessions without an extension. The same CLI and MCP server connect to native desktop helpers on macOS and Linux. |
 | [Tentmaker](https://github.com/Students-of-Local/tentmaker) | Self-Hosted CI | Free, open-source self-hosted CI running GitHub Actions, Forgejo, and GitLab jobs on your own Linux, macOS, and Windows machines in throwaway sandboxes |
 | [Isidore](https://github.com/Students-of-Local/isidore) | Verification Infra | Self-hosted, post-quantum-ready P2P AI model verification, adaptive compliance, and crypto-paid inference framework |
-| [Project 90](https://github.com/Students-of-Local/project-90-public) | `<=3B` Benchmark | Distilled skills, deterministic checkers, and held-out baselines proving `<=3B` local models (`LFM3-1.7B`) on repetitive tasks |
+| [Project 90](https://github.com/Students-of-Local/project-90) | `<=3B` Benchmark | Distilled skills, deterministic checkers, and held-out baselines proving `<=3B` local models (`LFM3-1.7B`) on repetitive tasks |
 
-## 1-Minute Quick Install
+## Install a skill pack
 
-Install any Saint skill pack in one command:
+Choose the pack you need.
 
 ```sh
 npx skills add Students-of-Local/hildegard   # Hildegard (Creative)
@@ -51,17 +51,22 @@ npx skills add Students-of-Local/albertus    # Albertus (Science)
 git clone https://github.com/Students-of-Local/dunstan ~/.local-studio/plugins/dunstan && cd ~/.local-studio/plugins/dunstan && uv tool install -e ./stone && uv tool install -e .
 ```
 
-Install the default tooling & CI stack (`LSS`, `LSB`/`LSC`, `Tentmaker`):
+## Tools and setup
+
+- [Magnus setup](https://github.com/Students-of-Local/magnus#connect-an-agent) covers the CLI and MCP server. With Rust and Cargo installed, build the `ms` and `lss` commands from source.
 
 ```sh
-# Tentmaker self-hosted CI
-curl -fsSL https://raw.githubusercontent.com/Students-of-Local/tentmaker/main/scripts/install.sh | sh && sudo tentmaker setup
-
-# Local Studio Search (LSS)
-git clone https://github.com/Students-of-Local/local-studio-search && cd local-studio-search && cargo build --release --bin lss
-
-# Local Studio Use (LSB browser + LSC computer use)
-git clone https://github.com/Students-of-Local/local-studio-use && cd local-studio-use && ./scripts/setup-siblings.sh && npm run build && (cd cli && npm run build && npm link) && local-studio-browser setup
+git clone https://github.com/Students-of-Local/magnus &&
+(cd magnus && cargo build --locked --release -p lss-cli --bins)
 ```
+
+- [Local Studio Use setup](https://github.com/Students-of-Local/local-studio-use/tree/main/lsc) covers browser discovery and native desktop helpers. Build the CLI with Node.js 22 and check which tools are available.
+
+```sh
+git clone https://github.com/Students-of-Local/local-studio-use &&
+(cd local-studio-use/lsc && npm ci && npm run build && node dist/index.js doctor)
+```
+
+- [Tentmaker setup](https://github.com/Students-of-Local/tentmaker#readme) covers self-hosted CI runners.
 
 Work is tracked on the [project board](https://github.com/orgs/Students-of-Local/projects). People and agents both use it; [BOARD.md](https://github.com/Students-of-Local/.github/blob/main/BOARD.md) has the board rules and [CONTRIBUTING.md](https://github.com/Students-of-Local/.github/blob/main/CONTRIBUTING.md) has the repo guidelines.
